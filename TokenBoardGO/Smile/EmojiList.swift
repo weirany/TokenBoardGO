@@ -1,4 +1,5 @@
-public let emojiList: [String: String] = [
+// Smile 2.0.0 (MIT). Retain catalog order for browsing across launches.
+let emojiList: KeyValuePairs<String, String> = [
   "grinning": "😀",
   "smiley": "😃",
   "smile": "😄",
@@ -1491,4 +1492,3 @@ public let emojiList: [String: String] = [
   "Scotland": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
   "Wales": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
 ]
-

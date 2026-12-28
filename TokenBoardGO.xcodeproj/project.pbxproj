@@ -3,14 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		020918461DE9F921009C6D7E /* AppIconAsset in Resources */ = {isa = PBXBuildFile; fileRef = 020918451DE9F921009C6D7E /* AppIconAsset */; };
 		0253879A2661726200E55900 /* Emoji.swift in Sources */ = {isa = PBXBuildFile; fileRef = 025387992661726200E55900 /* Emoji.swift */; };
 		0253879C2661A91600E55900 /* EmojiViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0253879B2661A91600E55900 /* EmojiViewCell.swift */; };
-		0253879E2661ABD800E55900 /* Constant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0253879D2661ABD800E55900 /* Constant.swift */; };
+		0253879E2661ABD800E55900 /* TokenBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0253879D2661ABD800E55900 /* TokenBoard.swift */; };
 		028A10111DE96B3B00148096 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028A10101DE96B3B00148096 /* AppDelegate.swift */; };
 		028A10131DE96B3B00148096 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028A10121DE96B3B00148096 /* MainViewController.swift */; };
 		028A10161DE96B3B00148096 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 028A10141DE96B3B00148096 /* Main.storyboard */; };
@@ -18,14 +17,29 @@
 		028A101B1DE96B3B00148096 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 028A10191DE96B3B00148096 /* LaunchScreen.storyboard */; };
 		028A10231DE96CE300148096 /* CuteBackground.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 028A10221DE96CE300148096 /* CuteBackground.jpg */; };
 		02C4CF0526604B250082010F /* GoalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C4CF0426604B250082010F /* GoalViewController.swift */; };
-		4518E61875F32773740462DD /* Pods_TokenBoardGO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 16CB27AF74BC4DAD28CCA566 /* Pods_TokenBoardGO.framework */; };
+		BA0000000000000000000011 /* ReviewPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000010 /* ReviewPolicy.swift */; };
+		BA0000000000000000000021 /* EmojiList.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000020 /* EmojiList.swift */; };
+		BA0000000000000000000031 /* Smile-LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000030 /* Smile-LICENSE.md */; };
+		BA0000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000040 /* PrivacyInfo.xcprivacy */; };
+		BA0000000000000000000071 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000070 /* PRIVACY.md */; };
+		BA0000000000000000000051 /* TokenBoardGOTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000052 /* TokenBoardGOTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BA0000000000000000000053 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 028A10051DE96B3A00148096 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 028A100C1DE96B3A00148096;
+			remoteInfo = TokenBoardGO;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		020918451DE9F921009C6D7E /* AppIconAsset */ = {isa = PBXFileReference; lastKnownFileType = folder; path = AppIconAsset; sourceTree = "<group>"; };
 		025387992661726200E55900 /* Emoji.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Emoji.swift; sourceTree = "<group>"; };
 		0253879B2661A91600E55900 /* EmojiViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiViewCell.swift; sourceTree = "<group>"; };
-		0253879D2661ABD800E55900 /* Constant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constant.swift; sourceTree = "<group>"; };
+		0253879D2661ABD800E55900 /* TokenBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenBoard.swift; sourceTree = "<group>"; };
 		028A100D1DE96B3B00148096 /* TokenBoardGO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TokenBoardGO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		028A10101DE96B3B00148096 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		028A10121DE96B3B00148096 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
@@ -35,9 +49,13 @@
 		028A101C1DE96B3B00148096 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		028A10221DE96CE300148096 /* CuteBackground.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = CuteBackground.jpg; sourceTree = "<group>"; };
 		02C4CF0426604B250082010F /* GoalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalViewController.swift; sourceTree = "<group>"; };
-		16CB27AF74BC4DAD28CCA566 /* Pods_TokenBoardGO.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TokenBoardGO.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		2B12E23CB2909994E564949C /* Pods-TokenBoardGO.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TokenBoardGO.debug.xcconfig"; path = "Pods/Target Support Files/Pods-TokenBoardGO/Pods-TokenBoardGO.debug.xcconfig"; sourceTree = "<group>"; };
-		EF52D5755BA3670CA1706673 /* Pods-TokenBoardGO.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TokenBoardGO.release.xcconfig"; path = "Pods/Target Support Files/Pods-TokenBoardGO/Pods-TokenBoardGO.release.xcconfig"; sourceTree = "<group>"; };
+		BA0000000000000000000010 /* ReviewPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReviewPolicy.swift"; sourceTree = "<group>"; };
+		BA0000000000000000000020 /* EmojiList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Smile/EmojiList.swift"; sourceTree = "<group>"; };
+		BA0000000000000000000030 /* Smile-LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "Smile/Smile-LICENSE.md"; sourceTree = "<group>"; };
+		BA0000000000000000000040 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		BA0000000000000000000070 /* PRIVACY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "PRIVACY.md"; sourceTree = "<group>"; };
+		BA0000000000000000000052 /* TokenBoardGOTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenBoardGOTests.swift; sourceTree = "<group>"; };
+		BA0000000000000000000054 /* TokenBoardGOTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TokenBoardGOTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,29 +63,19 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4518E61875F32773740462DD /* Pods_TokenBoardGO.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		01A21EE5151715F1D52065F4 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				2B12E23CB2909994E564949C /* Pods-TokenBoardGO.debug.xcconfig */,
-				EF52D5755BA3670CA1706673 /* Pods-TokenBoardGO.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
 		028A10041DE96B3A00148096 = {
 			isa = PBXGroup;
 			children = (
 				028A100F1DE96B3B00148096 /* TokenBoardGO */,
+				BA0000000000000000000055 /* TokenBoardGOTests */,
+				BA0000000000000000000070 /* PRIVACY.md */,
 				028A100E1DE96B3B00148096 /* Products */,
-				01A21EE5151715F1D52065F4 /* Pods */,
-				8C8279BF9E6745573B17D07E /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -75,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				028A100D1DE96B3B00148096 /* TokenBoardGO.app */,
+				BA0000000000000000000054 /* TokenBoardGOTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -93,17 +102,21 @@
 				02C4CF0426604B250082010F /* GoalViewController.swift */,
 				025387992661726200E55900 /* Emoji.swift */,
 				0253879B2661A91600E55900 /* EmojiViewCell.swift */,
-				0253879D2661ABD800E55900 /* Constant.swift */,
+				0253879D2661ABD800E55900 /* TokenBoard.swift */,
+				BA0000000000000000000010 /* ReviewPolicy.swift */,
+				BA0000000000000000000020 /* EmojiList.swift */,
+				BA0000000000000000000030 /* Smile-LICENSE.md */,
+				BA0000000000000000000040 /* PrivacyInfo.xcprivacy */,
 			);
 			path = TokenBoardGO;
 			sourceTree = "<group>";
 		};
-		8C8279BF9E6745573B17D07E /* Frameworks */ = {
+		BA0000000000000000000055 /* TokenBoardGOTests */ = {
 			isa = PBXGroup;
 			children = (
-				16CB27AF74BC4DAD28CCA566 /* Pods_TokenBoardGO.framework */,
+				BA0000000000000000000052 /* TokenBoardGOTests.swift */,
 			);
-			name = Frameworks;
+			path = TokenBoardGOTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -113,11 +126,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 028A101F1DE96B3B00148096 /* Build configuration list for PBXNativeTarget "TokenBoardGO" */;
 			buildPhases = (
-				F570654A8FF09A593E36B697 /* [CP] Check Pods Manifest.lock */,
 				028A10091DE96B3A00148096 /* Sources */,
 				028A100A1DE96B3A00148096 /* Frameworks */,
 				028A100B1DE96B3A00148096 /* Resources */,
-				B6530CCB1BCDC54F7FF5620A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -127,6 +138,22 @@
 			productName = TokenBoardGO;
 			productReference = 028A100D1DE96B3B00148096 /* TokenBoardGO.app */;
 			productType = "com.apple.product-type.application";
+		};
+		BA0000000000000000000050 /* TokenBoardGOTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA0000000000000000000056 /* Build configuration list for PBXNativeTarget "TokenBoardGOTests" */;
+			buildPhases = (
+				BA0000000000000000000057 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA0000000000000000000058 /* PBXTargetDependency */,
+			);
+			name = TokenBoardGOTests;
+			productName = TokenBoardGOTests;
+			productReference = BA0000000000000000000054 /* TokenBoardGOTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -138,6 +165,9 @@
 				LastUpgradeCheck = 1250;
 				ORGANIZATIONNAME = Talkan;
 				TargetAttributes = {
+					BA0000000000000000000050 = {
+						TestTargetID = 028A100C1DE96B3A00148096;
+					};
 					028A100C1DE96B3A00148096 = {
 						CreatedOnToolsVersion = 8.1;
 						DevelopmentTeam = SU48UGSAPP;
@@ -147,7 +177,7 @@
 				};
 			};
 			buildConfigurationList = 028A10081DE96B3A00148096 /* Build configuration list for PBXProject "TokenBoardGO" */;
-			compatibilityVersion = "Xcode 3.2";
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -160,6 +190,7 @@
 			projectRoot = "";
 			targets = (
 				028A100C1DE96B3A00148096 /* TokenBoardGO */,
+				BA0000000000000000000050 /* TokenBoardGOTests */,
 			);
 		};
 /* End PBXProject section */
@@ -173,50 +204,13 @@
 				028A10181DE96B3B00148096 /* Assets.xcassets in Resources */,
 				028A10231DE96CE300148096 /* CuteBackground.jpg in Resources */,
 				028A10161DE96B3B00148096 /* Main.storyboard in Resources */,
-				020918461DE9F921009C6D7E /* AppIconAsset in Resources */,
+				BA0000000000000000000031 /* Smile-LICENSE.md in Resources */,
+				BA0000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */,
+				BA0000000000000000000071 /* PRIVACY.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		B6530CCB1BCDC54F7FF5620A /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-TokenBoardGO/Pods-TokenBoardGO-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/Smile/Smile.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Smile.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-TokenBoardGO/Pods-TokenBoardGO-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		F570654A8FF09A593E36B697 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-TokenBoardGO-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		028A10091DE96B3A00148096 /* Sources */ = {
@@ -228,11 +222,29 @@
 				028A10131DE96B3B00148096 /* MainViewController.swift in Sources */,
 				0253879A2661726200E55900 /* Emoji.swift in Sources */,
 				028A10111DE96B3B00148096 /* AppDelegate.swift in Sources */,
-				0253879E2661ABD800E55900 /* Constant.swift in Sources */,
+				0253879E2661ABD800E55900 /* TokenBoard.swift in Sources */,
+				BA0000000000000000000011 /* ReviewPolicy.swift in Sources */,
+				BA0000000000000000000021 /* EmojiList.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000000000000000000057 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA0000000000000000000051 /* TokenBoardGOTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BA0000000000000000000058 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 028A100C1DE96B3A00148096 /* TokenBoardGO */;
+			targetProxy = BA0000000000000000000053 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		028A10141DE96B3B00148096 /* Main.storyboard */ = {
@@ -305,7 +317,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -360,10 +372,11 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
@@ -371,35 +384,59 @@
 		};
 		028A10201DE96B3B00148096 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2B12E23CB2909994E564949C /* Pods-TokenBoardGO.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = SU48UGSAPP;
 				INFOPLIST_FILE = TokenBoardGO/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.talkan.TokenBoardGO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
 		028A10211DE96B3B00148096 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EF52D5755BA3670CA1706673 /* Pods-TokenBoardGO.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = SU48UGSAPP;
 				INFOPLIST_FILE = TokenBoardGO/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.talkan.TokenBoardGO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		BA0000000000000000000059 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = SU48UGSAPP;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.talkan.TokenBoardGOTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TokenBoardGO.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TokenBoardGO";
+			};
+			name = Debug;
+		};
+		BA0000000000000000000060 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = SU48UGSAPP;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.talkan.TokenBoardGOTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TokenBoardGO.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TokenBoardGO";
 			};
 			name = Release;
 		};
@@ -420,6 +457,15 @@
 			buildConfigurations = (
 				028A10201DE96B3B00148096 /* Debug */,
 				028A10211DE96B3B00148096 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BA0000000000000000000056 /* Build configuration list for PBXNativeTarget "TokenBoardGOTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0000000000000000000059 /* Debug */,
+				BA0000000000000000000060 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

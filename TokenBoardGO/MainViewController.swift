@@ -1,69 +1,100 @@
-import UIKit
 import StoreKit
+import UIKit
 
-class MainViewController: UIViewController {
+final class MainViewController: UIViewController {
+    @IBOutlet private weak var goalButton: UIButton!
+    @IBOutlet private weak var starStack: UIStackView!
 
-    @IBOutlet weak var goalButton: UIButton!
-    @IBOutlet weak var s0: UIButton!
-    @IBOutlet weak var s1: UIButton!
-    @IBOutlet weak var s2: UIButton!
-    @IBOutlet weak var s3: UIButton!
-    @IBOutlet weak var s4: UIButton!
-    
-    var stars: [UIButton] = []
-    var starsStatus: [Bool] = []
-    
+    private var board = TokenBoard()
+    private let reviews = ReviewPolicy()
+    private var pendingReview: Task<Void, Never>?
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        goalButton.titleLabel?.numberOfLines = 1
         goalButton.titleLabel?.adjustsFontSizeToFitWidth = true
         goalButton.titleLabel?.lineBreakMode = .byClipping
-        
-        self.stars = [s0, s1, s2, s3, s4]
+        goalButton.accessibilityLabel = "Choose a goal"
+        goalButton.accessibilityIdentifier = "goal"
 
-        // first time loading the app? initialize Users Defaults
-        if UserDefaults.standard.string(forKey: UDK_goal) == nil {
-            UserDefaults.standard.set("❓", forKey: UDK_goal)
+        for (index, view) in starStack.arrangedSubviews.enumerated() {
+            guard let button = view as? UIButton, board.stars.indices.contains(index) else { continue }
+            button.titleLabel?.adjustsFontSizeToFitWidth = true
+            button.accessibilityIdentifier = "star-\(index + 1)"
+            button.accessibilityLabel = "Star \(index + 1) of \(board.stars.count)"
+            updateStar(button, at: index)
         }
-        starsStatus = (UserDefaults.standard.array(forKey: UDK_starsStatus) ?? []) as! [Bool]
-        if starsStatus.count != 5 {
-            starsStatus = [false, false, false, false, false]
-            UserDefaults.standard.set(starsStatus, forKey: UDK_starsStatus)
-        }
-        
-        // load the saved values
-        goalButton.setTitle(UserDefaults.standard.string(forKey: UDK_goal)!, for: .normal)
-        for i in 0...4 {
-            setStar(index: i, set: starsStatus[i])
-        }
+
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(sceneWillDeactivate(_:)),
+            name: UIScene.willDeactivateNotification, object: nil
+        )
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
-        self.navigationController?.setNavigationBarHidden(true, animated: false)
-        goalButton.setTitle(UserDefaults.standard.string(forKey: UDK_goal)!, for: .normal)
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
+        let goal = board.goal
+        goalButton.setTitle(goal, for: .normal)
+        goalButton.accessibilityValue = goal
     }
 
-    @IBAction func starClicked(_ sender: UIButton) {
-        let index = sender.tag
-        starsStatus[index] = !starsStatus[index]
-        UserDefaults.standard.set(starsStatus, forKey: UDK_starsStatus)
-        setStar(index: index, set: starsStatus[index])
-        // prompt to rate the app if 5 stars are set
-        if !starsStatus.contains(false) {
-            if #available(iOS 10.3,*) {
-                SKStoreReviewController.requestReview()
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        cancelReview()
+    }
+
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if let picker = segue.destination as? GoalViewController {
+            picker.onSelectGoal = { [weak self] goal in
+                self?.board.goal = goal
             }
         }
     }
 
-    func setStar(index: Int, set: Bool) {
-        if set {
-            self.stars[index].setTitle("🌟", for: .normal)
+    @IBAction private func starClicked(_ sender: UIButton) {
+        guard let index = starStack.arrangedSubviews.firstIndex(of: sender),
+              board.stars.indices.contains(index) else { return }
+
+        cancelReview()
+        board.toggleStar(at: index)
+        updateStar(sender, at: index)
+        if board.isComplete && reviews.recordCompletion() {
+            scheduleReview()
         }
-        else {
-            self.stars[index].setTitle("⚪️", for: .normal)
+    }
+
+    private func updateStar(_ button: UIButton, at index: Int) {
+        let earned = board.stars[index]
+        button.setTitle(earned ? "🌟" : "⚪️", for: .normal)
+        button.accessibilityValue = earned ? "Earned" : "Empty"
+    }
+
+    @objc private func sceneWillDeactivate(_ notification: Notification) {
+        if let scene = notification.object as? UIWindowScene, scene === viewIfLoaded?.window?.windowScene {
+            cancelReview()
+        }
+    }
+
+    private func cancelReview() {
+        pendingReview?.cancel()
+        pendingReview = nil
+    }
+
+    private func scheduleReview() {
+        // Give the family a chance to move on before asking on an idle, completed board.
+        pendingReview = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            guard !Task.isCancelled, let self, self.board.isComplete,
+                  self.navigationController?.visibleViewController === self,
+                  let window = self.viewIfLoaded?.window, window.isKeyWindow,
+                  let scene = window.windowScene, scene.activationState == .foregroundActive,
+                  self.reviews.claimRequest() else { return }
+
+            if #available(iOS 16.0, *) {
+                AppStore.requestReview(in: scene)
+            } else {
+                SKStoreReviewController.requestReview(in: scene)
+            }
         }
     }
 }
-
