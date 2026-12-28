@@ -133,6 +133,21 @@ final class TokenBoardGOTests: XCTestCase {
         XCTAssertTrue(catalog.allSatisfy { $0.symbol.count == 1 && !$0.alias.isEmpty })
     }
 
+    func testFamilyGoalChoices() async {
+        let catalog = await Emoji.catalog.value
+        XCTAssertEqual(Emoji.filter(catalog, matching: "puzzle").map(\.symbol), ["🧩"])
+        XCTAssertEqual(Emoji.filter(catalog, matching: "bubbles").map(\.symbol), ["🫧"])
+        let excluded = Set(["🖕", "🚬", "🍺", "🍷", "🔫", "💣", "🗡", "⚔️", "🔪", "🎰"])
+        XCTAssertTrue(excluded.isDisjoint(with: catalog.map(\.symbol)))
+    }
+
+    func testPrivacyPolicyIsAvailableOffline() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "PRIVACY", withExtension: "md"))
+        let policy = try String(contentsOf: url, encoding: .utf8)
+        XCTAssertTrue(policy.contains("Token Board GO Privacy Policy"))
+        XCTAssertTrue(policy.contains("delete the app"))
+    }
+
     func testSearchByAliasUnicodeNameAndSymbol() async {
         let catalog = await Emoji.catalog.value
         func matches(_ text: String) -> [String] {

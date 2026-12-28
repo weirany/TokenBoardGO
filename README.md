@@ -9,7 +9,7 @@ Choose an emoji together and tap a circle each time a step is complete. Five sta
 Open `TokenBoardGO.xcworkspace` in Xcode and select the `TokenBoardGO` scheme.
 Version 2.0 uses Swift 6 and runs on iOS 15 or later. Run the tests with
 Command-U on an iOS 17 or later simulator. No dependency installation is needed.
-The bundled [Smile emoji catalog](TokenBoardGO/Smile/EmojiList.swift) retains
+The adapted [Smile emoji catalog](TokenBoardGO/Smile/EmojiList.swift) retains
 its [MIT license](TokenBoardGO/Smile/Smile-LICENSE.md).
 
 ## Rating requests
